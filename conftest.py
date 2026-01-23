@@ -4,6 +4,8 @@ from pages.product_page import ProductPage
 from pages.cart_page import CartPage
 from pages.search_page import SearchPage
 from pages.desks_page import DesksPage
+from pages.locators import product_page_locators as prod_loc
+from pages.locators import cart_page_locators as cart_loc
 
 
 @pytest.fixture()
@@ -36,7 +38,7 @@ def desks_page(driver):
 @pytest.fixture()
 def add_item_to_cart(product_page):
     product_page.open_page()
-    product_page.add_to_cart('1')
+    product_page.add_to_cart('1', prod_loc.add_to_cart_button_loc, prod_loc.cart_counter_loc)
 
 
 @pytest.fixture()

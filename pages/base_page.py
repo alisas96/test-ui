@@ -36,6 +36,17 @@ class BasePage:
     def wait_for_clickable(self, locator):
         self.wait().until(EC.element_to_be_clickable(locator))
 
+    def wait_for_present(self, locator):
+        self.wait().until(EC.presence_of_element_located(locator))
+
+    def wait_for_not_present(self, locator):
+        self.wait().until_not(EC.presence_of_element_located(locator))
+
     def move_to_elem(self, element):
         actions = ActionChains(self.driver)
         actions.move_to_element(element).perform()
+
+    def check_cart_counter_equals_qty_of_items(self, qty, cart_counter_loc):
+        self.wait_for_text(cart_counter_loc, qty)
+        cart_counter = self.find(cart_counter_loc)
+        assert cart_counter.text == qty
