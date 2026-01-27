@@ -2,6 +2,7 @@ from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
+from pages.locators import desks_page_locators as desks_loc
 
 
 class BasePage:
@@ -46,7 +47,7 @@ class BasePage:
         actions = ActionChains(self.driver)
         actions.move_to_element(element).perform()
 
-    def check_cart_counter_equals_qty_of_items(self, qty, cart_counter_loc):
-        self.wait_for_text(cart_counter_loc, qty)
-        cart_counter = self.find(cart_counter_loc)
+    def check_cart_counter_equals_qty_of_items(self, qty):
+        self.wait_for_text(desks_loc.cart_counter_loc, qty)
+        cart_counter = self.find(desks_loc.cart_counter_loc)
         assert cart_counter.text == qty

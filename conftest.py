@@ -38,7 +38,7 @@ def desks_page(driver):
 @pytest.fixture()
 def add_item_to_cart(product_page):
     product_page.open_page()
-    product_page.add_to_cart('1', prod_loc.add_to_cart_button_loc, prod_loc.cart_counter_loc)
+    product_page.add_to_cart("1")
 
 
 @pytest.fixture()
